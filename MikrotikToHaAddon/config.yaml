@@ -1,0 +1,32 @@
+name: "mktxp MikroTik Exporter"
+version: "1.0.3"
+slug: mktxp
+description: "Prometheus/VictoriaMetrics metrics exporter for MikroTik RouterOS via the RouterOS API"
+url: "https://github.com/petrsehnal/homeassistant-addon-mktxp"
+arch:
+  - aarch64
+  - amd64
+  - armv7
+startup: application
+boot: auto
+init: false
+ports:
+  49090/tcp: 49090
+options:
+  router_host: "192.168.88.1"
+  router_port: 8728
+  router_name: "mikrotik"
+  username: "mktxp"
+  password: ""
+  capsman: true
+  capsman_clients: true
+  plaintext_login: false
+schema:
+  router_host: str
+  router_port: int
+  router_name: str
+  username: str
+  password: password
+  capsman: bool
+  capsman_clients: bool
+  plaintext_login: bool

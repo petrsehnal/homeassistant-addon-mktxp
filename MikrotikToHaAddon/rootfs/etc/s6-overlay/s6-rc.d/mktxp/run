@@ -1,0 +1,8 @@
+#!/command/with-contenv bashio
+set -e
+
+bashio::log.info "Generating mktxp configuration from addon options..."
+python3 /usr/bin/generate_config.py
+
+bashio::log.info "Starting mktxp exporter on port 49090..."
+exec mktxp --cfg-dir /data/mktxp export
